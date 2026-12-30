@@ -33,6 +33,10 @@ RUN apt-get update && \
     apt-get upgrade -y && \
     rm -rf /var/lib/apt/lists/*
 
+# Remove the base image's pip: the app runs from its own venv and never uses it,
+# and pip's vendored dependencies (urllib3, msgpack, setuptools) carry known CVEs
+RUN python -m pip uninstall -y pip
+
 # Copy the entire app with virtual environment from builder
 COPY --from=builder /app /app
 
